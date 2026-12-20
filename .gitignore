@@ -1,0 +1,19 @@
+# Compiled Java
+*.class
+out/
+
+# Maven
+session2-spring-boot/target/
+session2-spring-boot/.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS
+.DS_Store
+Thumbs.db
