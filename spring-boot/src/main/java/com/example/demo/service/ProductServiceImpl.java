@@ -61,4 +61,15 @@ public class ProductServiceImpl implements ProductService {
         existingProduct.setPrice(updatedProduct.getPrice());
         return productRepository.save(existingProduct);
     }
+
+
+    @Override
+    public Product getDiscountedProduct(Long id, double percent) {
+        Product product = productRepository.findById(id);
+        if (product == null) {
+            throw new RuntimeException("Product not found: " + id);
+        }
+        double discountedPrice = product.getPrice() * (1 - percent / 100);
+        return new Product(product.getId(), product.getName(), discountedPrice);
+    }
 }

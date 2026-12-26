@@ -17,4 +17,6 @@ public interface ProductService {
     List<Product> searchByName(String name);
 
     Product updateProduct(Long id, Product product);
+
+    Product getDiscountedProduct(Long id, double percent);
 }

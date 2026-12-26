@@ -46,4 +46,10 @@ public class ProductController {
     public Product update(@PathVariable Long id, @RequestBody Product product) {
         return productService.updateProduct(id, product);
     }
+
+    //api/products/{id}/discounted?percent=10
+    @GetMapping("/{id}/discounted")
+    public Product getDiscountedProduct(@PathVariable Long id, @RequestParam double percent){
+        return productService.getDiscountedProduct(id, percent);
+    }
 }
