@@ -13,4 +13,8 @@ public interface ProductService {
     List<Product> getAllProducts();
 
     void deleteProduct(Long id);
+
+    List<Product> searchByName(String name);
+
+    Product updateProduct(Long id, Product product);
 }

@@ -35,4 +35,15 @@ public class ProductController {
     public void delete(@PathVariable Long id) {
         productService.deleteProduct(id);
     }
+
+    @GetMapping("/search")
+    public List<Product> searchByName(@RequestParam String name) {
+        // Implement search logic here
+        return productService.searchByName(name);
+    }
+
+    @PutMapping("/{id}")
+    public Product update(@PathVariable Long id, @RequestBody Product product) {
+        return productService.updateProduct(id, product);
+    }
 }

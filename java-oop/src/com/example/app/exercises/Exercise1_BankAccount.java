@@ -20,25 +20,50 @@ public class Exercise1_BankAccount {
 
         // Uncomment the lines below after implementing the class
 
-        // StuBankAccount account = new StuBankAccount(1000.0);
-        // System.out.println("Balance: " + account.getBalance());  // expected: 1000.0
-        //
-        // account.deposit(500);
-        // System.out.println("After deposit 500: " + account.getBalance());  // expected: 1500.0
-        //
-        // account.withdraw(200);
-        // System.out.println("After withdraw 200: " + account.getBalance()); // expected: 1300.0
-        //
-        // // These should throw IllegalArgumentException:
-        // try { account.deposit(-100); } catch (IllegalArgumentException e) { System.out.println("Caught: " + e.getMessage()); }
-        // try { account.withdraw(99999); } catch (IllegalArgumentException e) { System.out.println("Caught: " + e.getMessage()); }
-        // try { new StuBankAccount(-500); } catch (IllegalArgumentException e) { System.out.println("Caught: " + e.getMessage()); }
+        StuBankAccount account = new StuBankAccount(1000.0);
+        System.out.println("Balance: " + account.getBalance());  // expected: 1000.0
+        
+        account.deposit(500);
+        System.out.println("After deposit 500: " + account.getBalance());  // expected: 1500.0
+        
+        account.withdraw(200);
+        System.out.println("After withdraw 200: " + account.getBalance()); // expected: 1300.0
+        
+        // These should throw IllegalArgumentException:
+        try { account.deposit(-100); } catch (IllegalArgumentException e) { System.out.println("Caught: " + e.getMessage()); }
+        try { account.withdraw(99999); } catch (IllegalArgumentException e) { System.out.println("Caught: " + e.getMessage()); }
+        try { new StuBankAccount(-500); } catch (IllegalArgumentException e) { System.out.println("Caught: " + e.getMessage()); }
 
-        System.out.println("Implement the StuBankAccount class and uncomment the test code!");
+       // System.out.println("Implement the StuBankAccount class and uncomment the test code!");
     }
 }
 
 // YOUR CODE BELOW:
-// class StuBankAccount {
-//     // implement me!
-// }
+class StuBankAccount {
+    private double balance;
+
+    public StuBankAccount(double initialBalance){
+        if (initialBalance < 0){
+            throw new IllegalArgumentException("Negative initial balance");
+        }
+        this.balance = initialBalance;
+    }
+
+    public void deposit(double amount){
+        if (amount <=0){
+            throw new IllegalArgumentException("Deposit amount must be positive");
+        }
+        this.balance += amount;
+    }
+
+    public void withdraw(double amount){
+        if (amount <=0 || amount > this.balance){
+            throw new IllegalArgumentException("Invalid withdrawal amount");
+        }
+        this.balance -= amount;
+    }
+
+    public double getBalance(){
+        return this.balance;
+    }
+}

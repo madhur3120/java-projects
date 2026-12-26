@@ -5,6 +5,7 @@ import com.example.demo.repository.ProductRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class ProductServiceImpl implements ProductService {
@@ -41,5 +42,23 @@ public class ProductServiceImpl implements ProductService {
             throw new RuntimeException("Product not found: " + id);
         }
         productRepository.deleteById(id);
+    }
+
+    @Override
+    public List<Product> searchByName(String name) {
+        return productRepository.findAll().stream().filter(p -> p.getName().toLowerCase().contains(name.toLowerCase()))
+        .collect(Collectors.toList());
+    }
+
+
+    @Override
+    public Product updateProduct(Long id, Product updatedProduct){
+        Product existingProduct = productRepository.findById(id);
+        if (existingProduct == null) {
+            throw new RuntimeException("Product not found: " + id);
+        }
+        existingProduct.setName(updatedProduct.getName());
+        existingProduct.setPrice(updatedProduct.getPrice());
+        return productRepository.save(existingProduct);
     }
 }
