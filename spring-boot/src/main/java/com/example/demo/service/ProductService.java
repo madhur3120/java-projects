@@ -19,4 +19,7 @@ public interface ProductService {
     Product updateProduct(Long id, Product product);
 
     Product getDiscountedProduct(Long id, double percent);
+
+    Product patchProduct(Long id, Product product);
+
 }
