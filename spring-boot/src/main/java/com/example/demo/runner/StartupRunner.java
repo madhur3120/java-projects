@@ -64,6 +64,7 @@ public class StartupRunner implements CommandLineRunner {
         System.out.println("   GET    http://localhost:8080/api/products/1");
         System.out.println("   POST   http://localhost:8080/api/products");
         System.out.println("   DELETE http://localhost:8080/api/products/1");
+         System.out.println("   PATCH  http://localhost:8080/api/products/1");
         System.out.println("================================================");
         System.out.println();
     }

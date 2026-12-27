@@ -52,4 +52,9 @@ public class ProductController {
     public Product getDiscountedProduct(@PathVariable Long id, @RequestParam double percent){
         return productService.getDiscountedProduct(id, percent);
     }
+
+    @PatchMapping("/{id}")
+    public Product patch(@PathVariable Long id, @RequestBody Product product) {
+        return productService.patchProduct(id, product);
+}
 }
